@@ -1,0 +1,256 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>AI Business Assistant</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0b1020;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .chat-container {
+        width: 100%;
+        max-width: 850px;
+        height: 85vh;
+        background: #151d32;
+        border: 1px solid #293653;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .header {
+        padding: 22px;
+        background: #1c2944;
+        border-bottom: 1px solid #293653;
+    }
+
+    .header h2 {
+        margin: 0;
+        color: #38bdf8;
+    }
+
+    .header p {
+        margin-bottom: 0;
+        color: #aab7d0;
+    }
+
+    #chat-box {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .message {
+        padding: 13px 16px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        max-width: 85%;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .bot {
+        background: #253451;
+        color: white;
+        margin-right: auto;
+    }
+
+    .user {
+        background: #087db5;
+        color: white;
+        margin-left: auto;
+    }
+
+    .input-area {
+        display: flex;
+        gap: 10px;
+        padding: 18px;
+        border-top: 1px solid #293653;
+    }
+
+    input {
+        flex: 1;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #344563;
+        background: #0b1020;
+        color: white;
+        outline: none;
+    }
+
+    button {
+        padding: 12px 22px;
+        border: none;
+        border-radius: 10px;
+        background: #0ea5e9;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .back {
+        display: inline-block;
+        margin-top: 10px;
+        color: #38bdf8;
+        text-decoration: none;
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<div class="chat-container">
+
+    <div class="header">
+
+        <h2>🤖 AI Business Assistant</h2>
+
+        <p>Powered by Gemini AI + MySQL</p>
+
+        <a href="/" class="back">← Back to Dashboard</a>
+
+    </div>
+
+    <div id="chat-box">
+
+        <div class="message bot">
+            Hello! 👋 Welcome to AI Business Assistant.
+
+            Ask me about your sales, revenue, profit and business performance!
+        </div>
+
+    </div>
+
+    <div class="input-area">
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Ask your business question..."
+            autocomplete="off"
+        >
+
+        <button id="send-btn" onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const chatBox = document.getElementById("chat-box");
+    const messageInput = document.getElementById("message");
+    const sendButton = document.getElementById("send-btn");
+
+    function addMessage(text, sender) {
+
+        const message = document.createElement("div");
+
+        message.className = "message " + sender;
+        message.textContent = text;
+
+        chatBox.appendChild(message);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        return message;
+    }
+
+
+    async function sendMessage() {
+
+        const question = messageInput.value.trim();
+
+        if (!question) {
+            return;
+        }
+
+        addMessage(question, "user");
+
+        messageInput.value = "";
+
+        sendButton.disabled = true;
+
+        const loading = addMessage("AI is analysing your business data...", "bot");
+
+        try {
+
+            const response = await fetch("/api/chat", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    message: question
+                })
+
+            });
+
+            const data = await response.json();
+
+            loading.textContent = data.answer || "No response received.";
+
+        } catch (error) {
+
+            loading.textContent = "Unable to connect to AI server. Please try again.";
+
+            console.error(error);
+
+        } finally {
+
+            sendButton.disabled = false;
+
+            messageInput.focus();
+
+        }
+
+    }
+
+
+    messageInput.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+
+    });
+
+</script>
+```
+
+\</body>
+
+\</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Business Intelligence Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- PREMIUM FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .logout-btn {
+            display: block;
+            margin: 25px 15px;
+            padding: 12px;
+            text-align: center;
+            background: #dc2626;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+        .profile {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .profile span {
+            padding: 10px 14px;
+            background: #18243b;
+            border-radius: 8px;
+        }
+
+        /* PREMIUM FOOTER */
+
+        .premium-footer {
+            margin-top: 60px;
+            padding: 35px 15px;
+            text-align: center;
+            border-top: 1px solid rgba(56, 189, 248, 0.25);
+            background: linear-gradient(
+                180deg,
+                transparent,
+                rgba(14, 165, 233, 0.06)
+            );
+        }
+
+        .copyright {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 25px;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .powered-section {
+            padding: 10px;
+        }
+
+        .powered-text {
+            color: #94a3b8;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 5px;
+        }
+
+        .company-name {
+            margin: 12px 0 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(19px, 4vw, 30px);
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .company-name span {
+            background: linear-gradient(
+                90deg,
+                #38bdf8,
+                #818cf8,
+                #22d3ee
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .company-tagline {
+            color: #64748b;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .company-name {
+                letter-spacing: 1px;
+            }
+
+            .company-tagline {
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>⚡ BI ASSISTANT</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="/" class="active">📊 Dashboard</a>
+        <a href="/analytics">📈 Analytics</a>
+        <a href="/customers">👥 Customers</a>
+        <a href="/prediction">🔮 Sales Prediction</a>
+        <a href="/chatbot">🤖 AI Assistant</a>
+        <a href="/reports">📑 Reports</a>
+
+        <div class="sidebar-bottom">
+            <p>AI Business Intelligence</p>
+            <small>Version 1.0</small>
+        </div>
+
+        <!-- LOGOUT -->
+        <a href="/admin/logout" class="logout-btn">
+            🚪 Logout
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <header>
+
+            <div>
+                <h1>Business Dashboard</h1>
+                <p>Welcome back! Here's your business overview.</p>
+            </div>
+
+            <div class="profile">
+                <span>🟢 Database Connected</span>
+                <span>👤 {{ session.admin_username }}</span>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <div>
+                <h2>Welcome to AI Business Intelligence 🚀</h2>
+
+                <p>
+                    Make smarter business decisions using
+                    Artificial Intelligence and Data Analytics.
+                </p>
+            </div>
+
+            <a href="/chatbot">
+                <button>Explore AI →</button>
+            </a>
+
+        </section>
+
+
+        <!-- BUSINESS OVERVIEW -->
+        <h2 class="section-heading">Business Overview</h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total Revenue 💰</p>
+                <h2>₹{{ "%.2f"|format(data.revenue or 0) }}</h2>
+                <span>From MySQL Database</span>
+            </div>
+
+            <div class="card">
+                <p>Total Orders 📦</p>
+                <h2>{{ data.orders or 0 }}</h2>
+                <span>Recorded Sales</span>
+            </div>
+
+            <div class="card">
+                <p>Total Customers 👥</p>
+                <h2>{{ data.customers or 0 }}</h2>
+                <span>Unique Customers</span>
+            </div>
+
+            <div class="card">
+                <p>Total Profit 📈</p>
+                <h2>₹{{ "%.2f"|format(data.profit or 0) }}</h2>
+                <span>Calculated Profit</span>
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM SECTION -->
+        <section class="bottom-section">
+
+            <div class="panel">
+
+                <h2>🤖 AI Business Insights</h2>
+
+                <p>
+                    💰 Total Revenue:
+                    ₹{{ "%.2f"|format(data.revenue or 0) }}
+                </p>
+
+                <p>📦 Total Orders: {{ data.orders or 0 }}</p>
+
+                <p>👥 Customer Base: {{ data.customers or 0 }}</p>
+
+                <p>
+                    📈 Business Profit:
+                    ₹{{ "%.2f"|format(data.profit or 0) }}
+                </p>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>🧠 AI Assistant</h2>
+
+                <p>Need intelligent business insights?</p>
+
+                <p>
+                    Ask questions about your sales,
+                    revenue and business performance.
+                </p>
+
+                <a href="/chatbot" class="chat-button">
+                    Open AI Assistant →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SALES PREDICTION -->
+        <section class="panel">
+
+            <h2>🔮 AI Sales Prediction</h2>
+
+            <p>
+                Predict your next 7 days of sales using
+                Machine Learning.
+            </p>
+
+            <a href="/prediction" class="chat-button">
+                View Sales Prediction →
+            </a>
+
+        </section>
+
+
+        <!-- ADMIN PANEL -->
+        <section class="panel">
+
+            <h2>🔐 Admin Panel</h2>
+
+            <p>Manage and monitor your business intelligence system.</p>
+
+            <a href="/admin/dashboard" class="chat-button">
+                Open Admin Panel →
+            </a>
+
+        </section>
+
+
+        <!-- PREMIUM FOOTER -->
+        <footer class="premium-footer">
+
+            <p class="copyright">
+                © 2026 AI Business Intelligence Assistant. All Rights Reserved.
+            </p>
+
+            <div class="powered-section">
+
+                <span class="powered-text">POWERED BY</span>
+
+                <h2 class="company-name">
+                    THARUN <span>WEB SOLUTIONS</span>
+                </h2>
+
+                <p class="company-tagline">
+                    INNOVATION • TECHNOLOGY • DIGITAL FUTURE
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

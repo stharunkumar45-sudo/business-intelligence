@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Admin</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0b1020;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 500px;
+            padding: 35px;
+            background: #18243b;
+            border-radius: 18px;
+            border: 1px solid #164e63;
+            box-shadow: 0 0 25px rgba(56,189,248,.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        p {
+            text-align: center;
+            color: #aab8cf;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            background: #0b1020;
+            color: white;
+            border: 1px solid #344563;
+            border-radius: 8px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #0284c7, #4f46e5);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .success {
+            color: #34d399;
+            text-align: center;
+        }
+
+        .error {
+            color: #f87171;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>📩 CONTACT ADMIN</h1>
+
+        <p>Send your message to the administrator.</p>
+
+        {% if success %}
+            <div class="success">{{ success }}</div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('contact_admin') }}">
+
+            <label>Your Name</label>
+            <input type="text" name="username" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Subject</label>
+            <input type="text" name="subject" required>
+
+            <label>Message</label>
+            <textarea name="message" placeholder="Write your message..." required></textarea>
+
+            <button type="submit">SEND MESSAGE →</button>
+
+        </form>
+
+        <a href="{{ url_for('user_login') }}" class="back">
+            ← Back to User Login
+        </a>
+
+    </div>
+
+</body>
+</html>

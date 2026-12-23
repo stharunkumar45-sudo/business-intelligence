@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Sales Prediction</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 35px;
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: white;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background: #18243b;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 1px solid #293653;
+        }
+
+        .chart-container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #344563;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <a href="/">← Back to Dashboard</a>
+
+    <h1>🔮 AI Sales Prediction Dashboard</h1>
+
+    <p>Machine Learning Based Future Sales Forecasting</p>
+
+    {% if prediction_data.error %}
+
+        <div class="card">
+            {{ prediction_data.error }}
+        </div>
+
+    {% else %}
+
+        <div class="card">
+            <h2>Historical Data</h2>
+            <h3>{{ prediction_data.historical_days }} Days</h3>
+        </div>
+
+        <div class="card chart-container">
+
+            <h2>Next 7 Days Sales Prediction</h2>
+
+            <canvas id="predictionChart"></canvas>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Prediction Details</h2>
+
+            <table>
+
+                <tr>
+                    <th>Date</th>
+                    <th>Predicted Sales</th>
+                </tr>
+
+                {% for item in prediction_data.predictions %}
+
+                <tr>
+                    <td>{{ item.date }}</td>
+                    <td>₹{{ "%.2f"|format(item.predicted_sales) }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <script>
+
+            const predictionData = {{ prediction_data.predictions | tojson }};
+
+            new Chart(document.getElementById("predictionChart"), {
+
+                type: "line",
+
+                data: {
+                    labels: predictionData.map(item => item.date),
+
+                    datasets: [{
+                        label: "Predicted Sales (₹)",
+
+                        data: predictionData.map(item => item.predicted_sales),
+
+                        borderColor: "#38bdf8",
+
+                        backgroundColor: "rgba(56, 189, 248, 0.15)",
+
+                        fill: true,
+
+                        tension: 0.4
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: "white"
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: "white" }
+                        },
+                        y: {
+                            ticks: { color: "white" }
+                        }
+                    }
+                }
+
+            });
+
+        </script>
+
+    {% endif %}
+
+</body>
+</html>

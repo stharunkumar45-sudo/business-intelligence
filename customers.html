@@ -1,0 +1,145 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Customer Analytics</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 35px;
+        background: #0b1020;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    h1 {
+        color: #38bdf8;
+    }
+
+    .cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .card, .panel {
+        background: #18243b;
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 20px;
+        flex: 1;
+        min-width: 220px;
+    }
+
+    .card h2 {
+        color: #38bdf8;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        padding: 14px;
+        text-align: left;
+        border-bottom: 1px solid #344563;
+    }
+
+    th {
+        color: #38bdf8;
+    }
+
+    a {
+        color: #38bdf8;
+        text-decoration: none;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<a href="/">← Back to Dashboard</a>
+
+<h1>👥 Customer Analytics Dashboard</h1>
+
+<p>Understand your customers and their purchasing behaviour.</p>
+
+<section class="cards">
+
+    <div class="card">
+        <p>Total Customers</p>
+        <h2>{{ total_customers }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Total Customer Spending</p>
+        <h2>₹{{ "%.2f"|format(total_spending) }}</h2>
+    </div>
+
+</section>
+
+<div class="panel">
+
+    <h2>🏆 Top Spending Customers</h2>
+
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Customer</th>
+                <th>Orders</th>
+                <th>Total Spending</th>
+                <th>Profit</th>
+            </tr>
+
+            {% for customer in customer_data %}
+            <tr>
+                <td>{{ customer.customer_name }}</td>
+                <td>{{ customer.total_orders }}</td>
+                <td>₹{{ "%.2f"|format(customer.total_spent or 0) }}</td>
+                <td>₹{{ "%.2f"|format(customer.total_profit or 0) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h2>🌍 City-wise Customer Analysis</h2>
+
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>City</th>
+                <th>Customers</th>
+                <th>Revenue</th>
+            </tr>
+
+            {% for city in city_data %}
+            <tr>
+                <td>{{ city.city }}</td>
+                <td>{{ city.total_customers }}</td>
+                <td>₹{{ "%.2f"|format(city.revenue or 0) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+```
+
+\</body> \</html>

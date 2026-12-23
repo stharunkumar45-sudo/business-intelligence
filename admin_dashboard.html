@@ -1,0 +1,262 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Admin Dashboard | AI Business Intelligence\</title>
+
+```
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 35px;
+        background: #0b1020;
+        color: white;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+    }
+
+    h1 {
+        color: #38bdf8;
+        text-align: center;
+        margin-top: 30px;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .panel {
+        background: #18243b;
+        padding: 35px;
+        border-radius: 18px;
+        margin: 35px auto;
+        max-width: 950px;
+        width: 100%;
+        box-shadow: 0 0 30px rgba(56,189,248,.12);
+        text-align: center;
+    }
+
+    .panel h2 {
+        color: #38bdf8;
+    }
+
+    .panel p {
+        color: #b8c5d9;
+        line-height: 1.6;
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .buttons a {
+        display: inline-block;
+        padding: 13px 20px;
+        background: #0284c7;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: .3s;
+        font-weight: bold;
+    }
+
+    .buttons a:hover {
+        background: #0369a1;
+        transform: translateY(-2px);
+    }
+
+    .add-user {
+        background: linear-gradient(90deg, #059669, #10b981) !important;
+    }
+
+    .add-user:hover {
+        background: #047857 !important;
+    }
+
+    .manage-users {
+        background: linear-gradient(90deg, #7c3aed, #4f46e5) !important;
+    }
+
+    .manage-customers {
+        background: linear-gradient(90deg, #0891b2, #0284c7) !important;
+    }
+
+    .messages {
+        background: linear-gradient(90deg, #d97706, #ea580c) !important;
+    }
+
+    .messages:hover {
+        background: #c2410c !important;
+    }
+
+    .logout {
+        background: #dc2626 !important;
+    }
+
+    .logout:hover {
+        background: #b91c1c !important;
+    }
+
+    .section-title {
+        margin-top: 30px;
+        color: #67e8f9;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 15px;
+    }
+
+    .premium-footer {
+        margin-top: auto;
+        padding: 35px 10px 10px;
+        text-align: center;
+        border-top: 1px solid rgba(56,189,248,.2);
+        background: linear-gradient(
+            180deg,
+            transparent,
+            rgba(14,165,233,.06)
+        );
+    }
+
+    .copyright {
+        color: #8190a8;
+        font-size: 13px;
+        margin-bottom: 25px;
+        font-family: 'Rajdhani', sans-serif;
+        letter-spacing: 1px;
+    }
+
+    .powered-text {
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 5px;
+        font-size: 11px;
+        color: #94a3b8;
+    }
+
+    .company-name {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(20px, 4vw, 30px);
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        color: white;
+        text-shadow: 0 0 15px rgba(56,189,248,.4);
+    }
+
+    .company-name span {
+        background: linear-gradient(90deg, #38bdf8, #818cf8, #22d3ee);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .company-tagline {
+        font-family: 'Rajdhani', sans-serif;
+        color: #64748b;
+        letter-spacing: 3px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    @media(max-width:600px) {
+        body {
+            padding: 18px;
+        }
+
+        .panel {
+            padding: 22px;
+        }
+
+        .company-name {
+            letter-spacing: 1px;
+        }
+
+        .company-tagline {
+            letter-spacing: 1px;
+        }
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<h1>🔐 ADMIN DASHBOARD</h1>
+
+<div class="panel">
+
+    <h2>Welcome, {{ session.admin_username }}!</h2>
+
+    <p>
+        AI Business Intelligence Assistant<br>
+        Manage and monitor your business analytics system.
+    </p>
+
+    <h3 class="section-title">📊 BUSINESS ANALYTICS</h3>
+
+    <div class="buttons">
+
+        <a href="{{ url_for('home') }}">View Dashboard</a>
+        <a href="{{ url_for('analytics') }}">Analytics</a>
+        <a href="{{ url_for('customers') }}">Customers</a>
+        <a href="{{ url_for('prediction') }}">Sales Prediction</a>
+        <a href="{{ url_for('chatbot') }}">AI Assistant</a>
+        <a href="{{ url_for('reports') }}">Reports</a>
+
+    </div>
+
+    <h3 class="section-title">👥 USER & CUSTOMER MANAGEMENT</h3>
+
+    <div class="buttons">
+
+        <a href="{{ url_for('manage_users') }}" class="add-user">
+            ➕ Add User
+        </a>
+
+        <a href="{{ url_for('manage_users') }}" class="manage-users">
+            👤 Manage Users
+        </a>
+
+        <a href="{{ url_for('manage_customers') }}" class="manage-customers">
+            👥 Manage Customers
+        </a>
+
+        <a href="{{ url_for('admin_messages') }}" class="messages">
+            📩 User Messages
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<footer class="premium-footer">
+
+    <p class="copyright">
+        © 2026 AI Business Intelligence Assistant. All Rights Reserved.
+    </p>
+
+    <span class="powered-text">POWERED BY</span>
+
+    <h2 class="company-name">
+        THARUN <span>WEB SOLUTIONS</span>
+    </h2>
+
+    <p class="company-tagline">
+        INNOVATION • TECHNOLOGY • DIGITAL FUTURE
+    </p>
+
+</footer>
+```
+
+\</body> \</html>

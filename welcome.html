@@ -1,0 +1,245 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Welcome | AI Business Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #172b4d, #080d1b 65%);
+        color: white;
+        font-family: 'Rajdhani', sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 950px;
+        text-align: center;
+    }
+
+    .logo {
+        font-size: 55px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(24px, 5vw, 38px);
+        color: #38bdf8;
+        margin-bottom: 15px;
+    }
+
+    .subtitle {
+        color: #a9bad1;
+        font-size: 20px;
+        margin-bottom: 45px;
+    }
+
+    .login-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .card {
+        background: rgba(24, 36, 59, 0.9);
+        border: 1px solid rgba(56,189,248,0.2);
+        padding: 40px 25px;
+        border-radius: 20px;
+        transition: 0.3s;
+        box-shadow: 0 0 25px rgba(56,189,248,0.08);
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        border-color: #38bdf8;
+        box-shadow: 0 0 30px rgba(56,189,248,0.2);
+    }
+
+    .card-icon {
+        font-size: 55px;
+        margin-bottom: 20px;
+    }
+
+    .card h2 {
+        font-family: 'Orbitron', sans-serif;
+        color: #38bdf8;
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .card p {
+        color: #a9bad1;
+        font-size: 17px;
+        margin-bottom: 28px;
+        line-height: 1.5;
+    }
+
+    .btn {
+        display: inline-block;
+        width: 100%;
+        padding: 14px;
+        border-radius: 9px;
+        text-decoration: none;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .admin-btn {
+        background: linear-gradient(90deg, #2563eb, #06b6d4);
+    }
+
+    .user-btn {
+        background: linear-gradient(90deg, #7c3aed, #4f46e5);
+    }
+
+    .btn:hover {
+        opacity: 0.85;
+        transform: scale(1.03);
+    }
+
+    footer {
+        margin-top: 65px;
+        text-align: center;
+        border-top: 1px solid rgba(56,189,248,0.2);
+        padding-top: 25px;
+        width: 100%;
+    }
+
+    .copyright {
+        color: #8190a8;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .powered {
+        color: #94a3b8;
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 4px;
+        font-size: 11px;
+    }
+
+    .company {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(19px, 4vw, 27px);
+        margin: 12px 0;
+    }
+
+    .company span {
+        color: #38bdf8;
+    }
+
+    .tagline {
+        color: #64748b;
+        letter-spacing: 3px;
+        font-size: 13px;
+    }
+
+    @media(max-width:650px) {
+        .login-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .subtitle {
+            margin-bottom: 30px;
+        }
+
+        footer {
+            margin-top: 40px;
+        }
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<div class="container">
+
+    <div class="logo">🚀</div>
+
+    <h1>AI BUSINESS INTELLIGENCE</h1>
+
+    <p class="subtitle">
+        Welcome to Your Smart Business Analytics Platform
+    </p>
+
+    <div class="login-cards">
+
+        <div class="card">
+
+            <div class="card-icon">🔐</div>
+
+            <h2>ADMIN LOGIN</h2>
+
+            <p>
+                Access the administration panel.
+                Manage users, customers and business analytics.
+            </p>
+
+            <a href="{{ url_for('admin_login') }}" class="btn admin-btn">
+                Admin Login →
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">👤</div>
+
+            <h2>USER LOGIN</h2>
+
+            <p>
+                Access your personal dashboard.
+                View business insights and analytics.
+            </p>
+
+            <a href="{{ url_for('user_login') }}" class="btn user-btn">
+                User Login →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p class="copyright">
+        © 2026 AI Business Intelligence Assistant. All Rights Reserved.
+    </p>
+
+    <span class="powered">POWERED BY</span>
+
+    <h2 class="company">
+        THARUN <span>WEB SOLUTIONS</span>
+    </h2>
+
+    <p class="tagline">
+        INNOVATION • TECHNOLOGY • DIGITAL FUTURE
+    </p>
+
+</footer>
+```
+
+\</body> \</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Business Reports</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #0b1020;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card, .panel {
+            background: #18243b;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .card h2 {
+            color: #38bdf8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #344563;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .no-print {
+                display: none;
+            }
+
+            .card, .panel {
+                background: white;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="no-print">
+        <a href="/">← Back to Dashboard</a>
+        <br><br>
+        <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+
+    <h1>📑 Business Reports</h1>
+
+    <p>Business performance report generated from MySQL sales data.</p>
+
+    <section class="cards">
+
+        <div class="card">
+            <p>💰 Total Revenue</p>
+            <h2 id="revenue">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <p>📦 Total Orders</p>
+            <h2 id="orders">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <p>👥 Total Customers</p>
+            <h2 id="customers">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <p>📈 Total Profit</p>
+            <h2 id="profit">Loading...</h2>
+        </div>
+
+    </section>
+
+    <div class="panel">
+
+        <h2>📊 Report Summary</h2>
+
+        <p id="summary">Loading business report...</p>
+
+    </div>
+
+    <script>
+
+        async function loadReport() {
+
+            try {
+
+                const response = await fetch('/api/reports');
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Unable to load report");
+                }
+
+                document.getElementById('revenue').textContent =
+                    '₹' + Number(data.revenue || 0).toLocaleString('en-IN');
+
+                document.getElementById('orders').textContent =
+                    data.orders;
+
+                document.getElementById('customers').textContent =
+                    data.customers;
+
+                document.getElementById('profit').textContent =
+                    '₹' + Number(data.profit || 0).toLocaleString('en-IN');
+
+                document.getElementById('summary').textContent =
+                    `Your business generated ₹${Number(data.revenue || 0).toLocaleString('en-IN')} revenue and ₹${Number(data.profit || 0).toLocaleString('en-IN')} profit from ${data.orders} orders.`;
+
+            } catch (error) {
+
+                document.getElementById('summary').textContent =
+                    'Report loading failed: ' + error.message;
+
+            }
+
+        }
+
+        loadReport();
+
+    </script>
+
+</body>
+</html>

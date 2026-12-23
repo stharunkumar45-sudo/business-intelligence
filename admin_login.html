@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | AI Business Intelligence</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px;
+            background: #0b1020;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 0;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 38px;
+            background: #18243b;
+            border: 1px solid rgba(56,189,248,.2);
+            border-radius: 20px;
+            box-shadow: 0 0 35px rgba(56,189,248,.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aab8cf;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            color: #dbeafe;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 9px;
+            border: 1px solid #344563;
+            border-radius: 9px;
+            background: #0b1020;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56,189,248,.2);
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #0284c7, #4f46e5);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(56,189,248,.3);
+        }
+
+        .error {
+            color: #f87171;
+            text-align: center;
+            background: rgba(220,38,38,.1);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .premium-footer {
+            padding: 25px 10px 10px;
+            text-align: center;
+            border-top: 1px solid rgba(56,189,248,.2);
+            background: linear-gradient(
+                180deg,
+                transparent,
+                rgba(14,165,233,.06)
+            );
+        }
+
+        .copyright {
+            color: #8190a8;
+            font-size: 13px;
+            margin-bottom: 20px;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .powered-text {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 5px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .company-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(19px, 4vw, 27px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 10px 0;
+            color: white;
+            text-shadow: 0 0 15px rgba(56,189,248,.4);
+        }
+
+        .company-name span {
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .company-tagline {
+            font-family: 'Rajdhani', sans-serif;
+            color: #64748b;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-box {
+                padding: 25px;
+            }
+
+            .company-tagline {
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>🔐 ADMIN LOGIN</h1>
+
+            <p class="subtitle">
+                AI Business Intelligence Assistant
+            </p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('admin_login') }}">
+
+                <label>Admin Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter admin username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    LOGIN TO ADMIN PANEL →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer class="premium-footer">
+
+        <p class="copyright">
+            © 2026 AI Business Intelligence Assistant. All Rights Reserved.
+        </p>
+
+        <span class="powered-text">POWERED BY</span>
+
+        <h2 class="company-name">
+            THARUN <span>WEB SOLUTIONS</span>
+        </h2>
+
+        <p class="company-tagline">
+            INNOVATION • TECHNOLOGY • DIGITAL FUTURE
+        </p>
+
+    </footer>
+
+</body>
+</html>
